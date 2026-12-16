@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
@@ -9,9 +10,9 @@ type Props = {
 };
 
 const styles = {
-  lime: { pill: "bg-lime text-ink", dot: "bg-white" },
-  light: { pill: "bg-white text-ink", dot: "bg-ink" },
-  dark: { pill: "bg-ink text-white", dot: "bg-lime" },
+  lime: { pill: "bg-lime text-ink", dot: "bg-white text-ink" },
+  light: { pill: "bg-white text-ink", dot: "bg-ink text-white" },
+  dark: { pill: "bg-ink text-white", dot: "bg-lime text-ink" },
 };
 
 /**
@@ -38,9 +39,15 @@ export function PillButton({
         aria-hidden="true"
         className={cn(
           "absolute top-1.5 left-1.5 size-9 rounded-full transition-[left] duration-300 ease-out group-hover:left-[calc(100%-2.625rem)]",
+          "grid place-items-center",
           s.dot,
         )}
-      />
+      >
+        <ArrowUpRight
+          strokeWidth={2.25}
+          className="size-4 transition-transform duration-300 group-hover:rotate-45"
+        />
+      </span>
       {children}
     </Link>
   );

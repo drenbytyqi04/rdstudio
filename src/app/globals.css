@@ -16,19 +16,11 @@
   --text-h2: clamp(2.25rem, 5vw, 4.25rem);
   --text-h2--line-height: 1;
   --text-h2--letter-spacing: -0.04em;
-
-  --animate-marquee: marquee 40s linear infinite;
-  @keyframes marquee {
-    to {
-      transform: translateX(-50%);
-    }
-  }
 }
 
 html {
   background: var(--color-mist);
   color: var(--color-ink);
-  scroll-behavior: smooth;
 }
 
 body {

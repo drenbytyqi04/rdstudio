@@ -15,6 +15,7 @@ import dardiShot from "@/assets/work/dardi-boutique.jpg";
 import bvSallajShot from "@/assets/work/bv-sallaj.jpg";
 import ameliShot from "@/assets/work/amelim-klein.jpg";
 import { BrowserMock } from "@/components/browser-mock";
+import { PageMotion } from "@/components/motion/page-motion";
 import { SiteShot } from "@/components/site-shot";
 import { Faq } from "@/components/faq";
 import { Logo } from "@/components/logo";
@@ -33,6 +34,7 @@ const container = "mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8";
 export default function Home() {
   return (
     <>
+      <PageMotion />
       <SiteHeader />
       <main>
         <Hero />
@@ -71,12 +73,12 @@ function Hero() {
         )}
       >
         <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:items-start">
-          <h1 className="text-hero font-semibold">
+          <h1 data-split data-on-load className="text-hero font-semibold">
             Websites
             <br />
             that work.
           </h1>
-          <div className="flex flex-col gap-8 lg:pt-4">
+          <div data-hero-item className="flex flex-col gap-8 lg:pt-4">
             <p className="max-w-md text-xl leading-snug font-medium text-pretty sm:text-2xl">
               We design and build websites for businesses that want to be found,
               trusted and contacted.{" "}
@@ -105,7 +107,7 @@ function Hero() {
         </div>
 
         <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:items-end">
-          <div className="flex flex-col gap-7">
+          <div data-hero-item className="flex flex-col gap-7">
             <div>
               <p className="mb-3 text-sm font-semibold">We build:</p>
               <p className="max-w-xl text-lg text-white/60">
@@ -123,6 +125,7 @@ function Hero() {
           </div>
 
           <a
+            data-hero-item
             href="#work"
             className="group block rounded-2xl border border-white/10 bg-white/6 p-3 backdrop-blur-md transition-colors hover:border-lime/60"
           >
@@ -160,36 +163,67 @@ const industries = [
 ];
 
 function Industries() {
+  const cards = [...industries, ...industries];
+  const step = 360 / cards.length;
   return (
-    <section className="overflow-hidden py-24 sm:py-32">
+    <section
+      data-wheel
+      className="relative overflow-hidden py-24 [--r:clamp(640px,80vw,1150px)] sm:py-32"
+    >
       <div className={cn(container, "flex flex-col items-center text-center")}>
         <SectionLabel>Who we build for</SectionLabel>
-        <h2 className="mt-6 max-w-4xl text-h2 font-semibold text-balance">
+        <h2
+          data-split
+          className="mt-6 max-w-4xl text-h2 font-semibold text-balance"
+        >
           Websites for the businesses people visit every day.
         </h2>
       </div>
 
-      <div className="group mt-16 flex w-max animate-marquee gap-4 hover:[animation-play-state:paused]">
-        {[...industries, ...industries].map(({ name, icon: Icon }, i) => (
-          <div
-            key={`${name}-${i}`}
-            aria-hidden={i >= industries.length}
-            className={cn(
-              "flex h-64 w-52 shrink-0 flex-col items-center justify-between rounded-2xl p-6 sm:h-72 sm:w-60",
-              i % 3 === 1
-                ? "bg-lime"
-                : i % 3 === 2
-                  ? "bg-ink text-white"
-                  : "bg-white",
-            )}
-          >
-            <p className="text-xl font-semibold tracking-tight">{name}</p>
-            <Icon aria-hidden="true" strokeWidth={1.5} className="size-14" />
-          </div>
-        ))}
+      <p className="sr-only">
+        We build for {industries.map((i) => i.name.toLowerCase()).join(", ")}.
+      </p>
+      {/* Industry cards set around a large wheel that turns as you scroll */}
+      <div aria-hidden="true" className="relative mt-8 h-[21rem] sm:h-[25rem]">
+        <div
+          data-wheel-track
+          className="absolute top-[calc(var(--r)+10.5rem)] left-1/2 size-0 sm:top-[calc(var(--r)+12.5rem)]"
+        >
+          {cards.map(({ name, icon: Icon }, i) => (
+            <div
+              key={`${name}-${i}`}
+              className={cn(
+                "absolute -top-32 -left-24 flex h-64 w-48 flex-col items-center justify-between rounded-2xl p-6 shadow-[0_30px_60px_-30px_rgba(30,30,30,0.35)] sm:-top-36 sm:-left-28 sm:h-72 sm:w-56",
+                i % 3 === 1
+                  ? "bg-lime"
+                  : i % 3 === 2
+                    ? "bg-ink text-white"
+                    : "bg-white",
+              )}
+              style={{
+                transform: `rotate(${i * step}deg) translateY(calc(-1 * var(--r)))`,
+              }}
+            >
+              <p className="text-xl font-semibold tracking-tight">{name}</p>
+              <Icon strokeWidth={1.5} className="size-14" />
+            </div>
+          ))}
+        </div>
       </div>
 
-      <div className="mt-16 flex justify-center">
+      <p
+        data-highlight
+        className={cn(
+          container,
+          "relative z-10 max-w-4xl text-center text-2xl leading-snug font-medium tracking-tight text-balance sm:text-[2rem]",
+        )}
+      >
+        We have built websites for boutiques, builders, artists and teachers.
+        Every business is different, but every customer wants the same thing: to
+        find what they need quickly and get in touch.
+      </p>
+
+      <div data-fade className="mt-12 flex justify-center">
         <PillButton href="#contact">Start a project</PillButton>
       </div>
     </section>
@@ -238,7 +272,7 @@ function Services() {
       <div className={container}>
         <div className="grid gap-6 lg:grid-cols-[1fr_1.4fr] lg:items-start">
           <SectionLabel>Our services</SectionLabel>
-          <h2 className="text-h2 font-semibold text-balance">
+          <h2 data-split className="text-h2 font-semibold text-balance">
             Everything your website needs, from one studio.
           </h2>
         </div>
@@ -289,7 +323,7 @@ function Services() {
           ))}
         </ol>
 
-        <div className="mt-16 flex justify-center">
+        <div data-fade className="mt-16 flex justify-center">
           <PillButton href="#contact">Talk to us about your project</PillButton>
         </div>
       </div>
@@ -306,7 +340,10 @@ function WhyUs() {
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <SectionLabel>Why RD Studio</SectionLabel>
-            <h2 className="mt-6 max-w-3xl text-h2 font-semibold text-balance">
+            <h2
+              data-split
+              className="mt-6 max-w-3xl text-h2 font-semibold text-balance"
+            >
               A small team that treats your website like our own.
             </h2>
           </div>
@@ -320,7 +357,10 @@ function WhyUs() {
         </div>
 
         <div className="mt-16 grid gap-4 lg:grid-cols-2">
-          <div className="relative grid min-h-96 place-items-center overflow-hidden rounded-3xl bg-lime p-8 sm:p-12">
+          <div
+            data-fade
+            className="relative grid min-h-96 place-items-center overflow-hidden rounded-3xl bg-lime p-8 sm:p-12"
+          >
             <BrowserMock
               title="RD Studio"
               theme={{
@@ -334,7 +374,10 @@ function WhyUs() {
           </div>
 
           <div className="flex flex-col gap-4">
-            <p className="rounded-3xl bg-white p-8 text-2xl leading-snug font-medium tracking-tight text-pretty sm:text-3xl">
+            <p
+              data-fade="0.1"
+              className="rounded-3xl bg-white p-8 text-2xl leading-snug font-medium tracking-tight text-pretty sm:text-3xl"
+            >
               You work directly with the people designing and building your
               site.{" "}
               <span className="text-ink/45">
@@ -360,8 +403,9 @@ function WhyUs() {
                   "Google PageSpeed score we aim for on every site",
                   "bg-white",
                 ],
-              ].map(([n, label, tone]) => (
+              ].map(([n, label, tone], i) => (
                 <div
+                  data-fade={0.15 + i * 0.08}
                   key={label}
                   className={cn(
                     "flex min-h-44 flex-col justify-between gap-6 rounded-3xl p-7",
@@ -369,7 +413,10 @@ function WhyUs() {
                   )}
                 >
                   <dt className="sr-only">{label}</dt>
-                  <dd className="text-6xl font-semibold tracking-[-0.05em]">
+                  <dd
+                    data-count
+                    className="text-6xl font-semibold tracking-[-0.05em]"
+                  >
                     {n}
                   </dd>
                   <dd className="max-w-[16rem] text-sm opacity-60">{label}</dd>
@@ -433,29 +480,30 @@ const projects = [
 
 function Work() {
   return (
-    <section id="work" className="pb-24 sm:pb-32">
+    <section
+      id="work"
+      data-flyby
+      className="relative scroll-mt-24 pb-24 sm:pb-32 md:motion-safe:h-svh md:motion-safe:overflow-hidden md:motion-safe:pb-0"
+    >
+      {/* On desktop the section pins and the cards fly across the heading. */}
       <div
         className={cn(
           container,
-          "flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between",
+          "flex flex-col items-center gap-6 text-center md:motion-safe:absolute md:motion-safe:inset-0 md:motion-safe:justify-center",
         )}
       >
-        <div>
-          <SectionLabel>Selected work</SectionLabel>
-          <h2 className="mt-6 max-w-3xl text-h2 font-semibold text-balance">
-            Recent websites, built to bring in customers.
-          </h2>
+        <SectionLabel>Selected work</SectionLabel>
+        <h2 data-split className="max-w-3xl text-h2 font-semibold text-balance">
+          Recent websites, built to bring in customers.
+        </h2>
+        <div data-fade>
+          <PillButton href="#contact">Start a project</PillButton>
         </div>
-        <PillButton href="#contact" className="self-start lg:self-auto">
-          Start a project
-        </PillButton>
       </div>
 
       <ul
-        className={cn(
-          container,
-          "mt-16 flex snap-x snap-mandatory scroll-px-4 [scrollbar-width:thin] gap-4 overflow-x-auto pb-4 sm:scroll-px-6 lg:scroll-px-8",
-        )}
+        data-flyby-track
+        className="mx-auto mt-16 flex w-full max-w-[1440px] snap-x snap-mandatory scroll-px-4 [scrollbar-width:thin] gap-4 overflow-x-auto px-4 pb-4 max-md:[contain:paint] sm:scroll-px-6 sm:px-6 md:motion-safe:absolute md:motion-safe:top-1/2 md:motion-safe:left-0 md:motion-safe:z-10 md:motion-safe:mt-0 md:motion-safe:w-max md:motion-safe:max-w-none md:motion-safe:-translate-y-1/2 md:motion-safe:snap-none md:motion-safe:overflow-visible lg:scroll-px-8 lg:px-8"
       >
         {projects.map((p) => (
           <li
@@ -530,11 +578,14 @@ function Process() {
     <section id="process" className="scroll-mt-24 pb-24 sm:pb-32">
       <div className={container}>
         <SectionLabel>Our process</SectionLabel>
-        <h2 className="mt-6 max-w-3xl text-h2 font-semibold text-balance">
+        <h2
+          data-split
+          className="mt-6 max-w-3xl text-h2 font-semibold text-balance"
+        >
           From first call to launch in about six weeks.
         </h2>
 
-        <ol className="mt-16 grid gap-4 md:grid-cols-3">
+        <ol data-deck className="mt-16 grid gap-4 md:grid-cols-3">
           {steps.map((s, i) => (
             <li
               key={s.title}
@@ -568,7 +619,7 @@ function FaqSection() {
       <div className={cn(container, "grid gap-12 lg:grid-cols-[1fr_1.6fr]")}>
         <div>
           <SectionLabel>FAQ</SectionLabel>
-          <h2 className="mt-6 text-h2 font-semibold text-balance">
+          <h2 data-split className="mt-6 text-h2 font-semibold text-balance">
             Questions we hear before every project.
           </h2>
         </div>
@@ -585,14 +636,20 @@ function Contact() {
     <section id="contact" className="scroll-mt-24 py-24 sm:py-36">
       <div className={cn(container, "flex flex-col items-center text-center")}>
         <SectionLabel>Get in touch</SectionLabel>
-        <h2 className="mt-6 max-w-5xl text-hero font-semibold text-balance">
+        <h2
+          data-split
+          className="mt-6 max-w-5xl text-hero font-semibold text-balance"
+        >
           Tell us about your business.
         </h2>
-        <p className="mt-8 max-w-xl text-lg text-ink/60">
+        <p data-fade className="mt-8 max-w-xl text-lg text-ink/60">
           Send a few lines about what you do and what you need. We reply within
           one working day with questions, ideas and a rough price.
         </p>
-        <div className="mt-10 flex flex-wrap justify-center gap-3">
+        <div
+          data-fade="0.15"
+          className="mt-10 flex flex-wrap justify-center gap-3"
+        >
           <PillButton href={`mailto:${EMAIL}`}>Email the studio</PillButton>
           <PillButton href={WHATSAPP} variant="dark">
             Message on WhatsApp

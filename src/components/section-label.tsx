@@ -9,6 +9,7 @@ export function SectionLabel({
 }) {
   return (
     <p
+      data-fade
       className={cn("flex items-center gap-2 text-sm font-semibold", className)}
     >
       <span aria-hidden="true" className="size-1.5 rounded-full bg-lime" />
