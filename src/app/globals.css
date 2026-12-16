@@ -1,41 +1,61 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #eef0f6;
-  --color-ink: #161b36;
-  --color-ink-soft: #4a5070;
-  --color-cobalt: #2b39d1;
-  --color-cobalt-deep: #1f2aa3;
-  --color-redline: #e2445c;
-  --color-rule: #c7ccdc;
+  --color-ink: #1e1e1e;
+  --color-ink-2: #262626;
+  --color-lime: #85ee00;
+  --color-lime-soft: #c6f77f;
+  --color-mist: #f3f8f4;
+  --color-line: #dfe6e1;
 
-  --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
-  --font-hand: var(--font-caveat), cursive;
+  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
 
-  /* Type scale: 14 / 16 / 18 / 21 / 24 / 36 / 48 / 60 / 72 */
-  --text-display: clamp(2.6rem, 6.2vw, 4.75rem);
-  --text-display--line-height: 1.02;
-  --text-display--letter-spacing: -0.035em;
+  --text-hero: clamp(3.5rem, 11vw, 10rem);
+  --text-hero--line-height: 0.9;
+  --text-hero--letter-spacing: -0.055em;
+  --text-h2: clamp(2.25rem, 5vw, 4.25rem);
+  --text-h2--line-height: 1;
+  --text-h2--letter-spacing: -0.04em;
+
+  --animate-marquee: marquee 40s linear infinite;
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
 }
 
 html {
-  background: var(--color-paper);
+  background: var(--color-mist);
   color: var(--color-ink);
+  scroll-behavior: smooth;
 }
 
 body {
   font-family: var(--font-sans);
-  font-size: 1.125rem;
+  font-size: 1.0625rem;
   line-height: 1.55;
 }
 
 ::selection {
-  background: var(--color-cobalt);
-  color: var(--color-paper);
+  background: var(--color-lime);
+  color: var(--color-ink);
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-cobalt);
+  outline: 3px solid var(--color-lime);
   outline-offset: 3px;
-  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

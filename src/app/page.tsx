@@ -1,69 +1,693 @@
-import Image from "next/image";
+import {
+  Building2,
+  Dumbbell,
+  HardHat,
+  Hotel,
+  Landmark,
+  Scissors,
+  Shirt,
+  Stethoscope,
+  UtensilsCrossed,
+} from "lucide-react";
+import { BrowserMock } from "@/components/browser-mock";
+import { Faq } from "@/components/faq";
+import { Logo } from "@/components/logo";
+import { PillButton } from "@/components/pill-button";
+import { SectionLabel } from "@/components/section-label";
+import { SiteHeader } from "@/components/site-header";
+import { cn } from "@/lib/utils";
+
+// Placeholder contact details: replace with the studio's real ones.
+const EMAIL = "hello@rdstudio.com";
+const WHATSAPP = "https://wa.me/38344000000";
+const INSTAGRAM = "https://www.instagram.com/";
+
+const container = "mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <>
+      <SiteHeader />
+      <main>
+        <Hero />
+        <Industries />
+        <Services />
+        <WhyUs />
+        <Work />
+        <Process />
+        <FaqSection />
+        <Contact />
+      </main>
+      <Footer />
+    </>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+
+function Hero() {
+  return (
+    <section className="relative isolate overflow-hidden bg-ink text-white">
+      {/* Green glow, drawn in CSS instead of a background video */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-[radial-gradient(60%_70%_at_78%_20%,rgba(30,140,40,0.85),transparent_70%),radial-gradient(45%_55%_at_20%_90%,rgba(18,95,30,0.7),transparent_70%),radial-gradient(35%_40%_at_95%_95%,rgba(133,238,0,0.35),transparent_70%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="[background-image:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22160%22><filter id=%22n%22><feTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%222%22/></filter><rect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23n)%22/></svg>')] absolute inset-0 -z-10 opacity-[0.18] mix-blend-overlay"
+      />
+
+      <div
+        className={cn(
+          container,
+          "flex min-h-svh flex-col justify-between gap-16 pt-36 pb-10 lg:pt-40",
+        )}
+      >
+        <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:items-start">
+          <h1 className="text-hero font-semibold">
+            Websites
+            <br />
+            that work.
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+          <div className="flex flex-col gap-8 lg:pt-4">
+            <p className="max-w-md text-xl leading-snug font-medium text-pretty sm:text-2xl">
+              We design and build websites for businesses that want to be found,
+              trusted and contacted.{" "}
+              <span className="text-white/50">
+                Strategy, design, development and care, all from one studio in
+                Prishtina.
+              </span>
+            </p>
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="mr-2 text-sm font-semibold">Contact us:</span>
+              {[
+                ["Email", `mailto:${EMAIL}`],
+                ["WhatsApp", WHATSAPP],
+                ["Instagram", INSTAGRAM],
+              ].map(([label, href]) => (
+                <a
+                  key={label}
+                  href={href}
+                  className="rounded-full border border-white/15 bg-white/8 px-5 py-2.5 text-sm font-semibold backdrop-blur transition-colors hover:border-lime hover:bg-lime hover:text-ink"
+                >
+                  {label}
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:items-end">
+          <div className="flex flex-col gap-7">
+            <div>
+              <p className="mb-3 text-sm font-semibold">We build:</p>
+              <p className="max-w-xl text-lg text-white/60">
+                Business websites / Online stores / Landing pages /
+                <br className="hidden sm:block" /> Booking systems / Brand
+                identities
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <PillButton href="#contact">Start a project</PillButton>
+              <PillButton href="#work" variant="light">
+                See our work
+              </PillButton>
+            </div>
+          </div>
+
+          <a
+            href="#work"
+            className="group block rounded-2xl border border-white/10 bg-white/6 p-3 backdrop-blur-md transition-colors hover:border-lime/60"
+          >
+            <span className="flex items-center justify-between px-2 pt-1 pb-3 text-sm font-semibold">
+              (Selected work)
+              <span className="text-white/50 transition-colors group-hover:text-lime">
+                View all
+              </span>
+            </span>
+            <BrowserMock
+              title="Arbëria Estates"
+              theme={{
+                bg: "#f4efe6",
+                ink: "#23312a",
+                accent: "#b8873b",
+                panel: "#9fb3a3",
+              }}
+              className="aspect-[16/8] transition-transform duration-500 group-hover:scale-[1.015]"
+            />
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+
+const industries = [
+  { name: "Real estate", icon: Building2 },
+  { name: "Fashion", icon: Shirt },
+  { name: "Restaurants", icon: UtensilsCrossed },
+  { name: "Clinics", icon: Stethoscope },
+  { name: "Construction", icon: HardHat },
+  { name: "Finance", icon: Landmark },
+  { name: "Hotels", icon: Hotel },
+  { name: "Salons", icon: Scissors },
+  { name: "Gyms", icon: Dumbbell },
+];
+
+function Industries() {
+  return (
+    <section className="overflow-hidden py-24 sm:py-32">
+      <div className={cn(container, "flex flex-col items-center text-center")}>
+        <SectionLabel>Who we build for</SectionLabel>
+        <h2 className="mt-6 max-w-4xl text-h2 font-semibold text-balance">
+          Websites for the businesses people visit every day.
+        </h2>
+      </div>
+
+      <div className="group mt-16 flex w-max animate-marquee gap-4 hover:[animation-play-state:paused]">
+        {[...industries, ...industries].map(({ name, icon: Icon }, i) => (
+          <div
+            key={`${name}-${i}`}
+            aria-hidden={i >= industries.length}
+            className={cn(
+              "flex h-64 w-52 shrink-0 flex-col items-center justify-between rounded-2xl p-6 sm:h-72 sm:w-60",
+              i % 3 === 1
+                ? "bg-lime"
+                : i % 3 === 2
+                  ? "bg-ink text-white"
+                  : "bg-white",
+            )}
+          >
+            <p className="text-xl font-semibold tracking-tight">{name}</p>
+            <Icon aria-hidden="true" strokeWidth={1.5} className="size-14" />
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-16 flex justify-center">
+        <PillButton href="#contact">Start a project</PillButton>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+
+const services = [
+  {
+    title: "Web design",
+    text: "Clear structure, sharp copy and a look that fits your brand. You see every page designed before a line of code is written.",
+    tags: ["UX & structure", "UI design", "Copywriting", "Prototypes"],
+    theme: {
+      bg: "#ffffff",
+      ink: "#1e1e1e",
+      accent: "#85ee00",
+      panel: "#dfe6e1",
+    },
+    mockTitle: "Studio Nord",
+  },
+  {
+    title: "Development",
+    text: "Fast, secure websites built to load in a blink on any phone, with an editor so your team can update content without us.",
+    tags: ["Next.js", "Webflow", "CMS setup", "Integrations"],
+    theme: {
+      bg: "#10141f",
+      ink: "#e9ecf5",
+      accent: "#6d8cff",
+      panel: "#2a3352",
+    },
+    mockTitle: "Kodra Tech",
+  },
+  {
+    title: "Online stores",
+    text: "Product pages that sell, simple checkout, and local payment and delivery options set up for customers in Kosovo and the region.",
+    tags: ["E-commerce", "Payments", "Inventory", "Delivery"],
+    theme: {
+      bg: "#fbf1ec",
+      ink: "#3a1f1a",
+      accent: "#e0603c",
+      panel: "#efc2b0",
+    },
+    mockTitle: "Lëkura",
+  },
+  {
+    title: "SEO & care",
+    text: "We keep your site online, updated and found on Google, and send a short monthly report on visitors and enquiries.",
+    tags: ["Hosting", "SEO", "Analytics", "Monthly updates"],
+    theme: {
+      bg: "#eef6f9",
+      ink: "#123241",
+      accent: "#1d9bb8",
+      panel: "#a9d3df",
+    },
+    mockTitle: "Klinika Dent",
+  },
+];
+
+function Services() {
+  return (
+    <section
+      id="services"
+      className="relative bg-ink py-24 text-white sm:py-32"
+    >
+      <div className={container}>
+        <div className="grid gap-6 lg:grid-cols-[1fr_1.4fr] lg:items-start">
+          <SectionLabel>Our services</SectionLabel>
+          <h2 className="text-h2 font-semibold text-balance">
+            Everything your website needs, from one studio.
+          </h2>
+        </div>
+
+        <ol className="mt-16 flex flex-col gap-6">
+          {services.map((s, i) => (
+            <li
+              key={s.title}
+              className="rounded-3xl border border-white/10 bg-ink-2 p-4 sm:p-5 md:sticky"
+              style={{ top: `${6.5 + i * 1.25}rem` }}
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              <div
+                className={cn(
+                  "grid gap-6 md:grid-cols-[1fr_1fr] md:gap-10",
+                  i % 2 === 1 && "md:[&>*:first-child]:order-2",
+                )}
+              >
+                <div className="flex flex-col justify-between gap-8 p-3 sm:p-4">
+                  <div>
+                    <p className="text-sm font-semibold text-white/50">
+                      ({String(i + 1).padStart(2, "0")})
+                    </p>
+                    <h3 className="mt-5 text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">
+                      {s.title}
+                    </h3>
+                    <p className="mt-5 max-w-md text-white/65">{s.text}</p>
+                  </div>
+                  <ul className="flex flex-wrap gap-2 border-t border-white/10 pt-6">
+                    {s.tags.map((t) => (
+                      <li
+                        key={t}
+                        className="rounded-full bg-white/10 px-4 py-2 text-sm font-medium"
+                      >
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="grid place-items-center rounded-2xl bg-[radial-gradient(circle_at_30%_20%,#2f3b2a,#1b1f1a)] p-6 sm:p-10">
+                  <BrowserMock
+                    title={s.mockTitle}
+                    theme={s.theme}
+                    className="aspect-[16/10] w-full max-w-lg"
+                  />
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <div className="mt-16 flex justify-center">
+          <PillButton href="#contact">Talk to us about your project</PillButton>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+
+function WhyUs() {
+  return (
+    <section className="py-24 sm:py-32">
+      <div className={container}>
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <SectionLabel>Why RD Studio</SectionLabel>
+            <h2 className="mt-6 max-w-3xl text-h2 font-semibold text-balance">
+              A small team that treats your website like our own.
+            </h2>
+          </div>
+          <PillButton
+            href="#process"
+            variant="dark"
+            className="self-start lg:self-auto"
+          >
+            How we work
+          </PillButton>
+        </div>
+
+        <div className="mt-16 grid gap-4 lg:grid-cols-2">
+          <div className="relative grid min-h-96 place-items-center overflow-hidden rounded-3xl bg-lime p-8 sm:p-12">
+            <BrowserMock
+              title="Rugova Coffee"
+              theme={{
+                bg: "#1e1e1e",
+                ink: "#f3f8f4",
+                accent: "#85ee00",
+                panel: "#3a4a2a",
+              }}
+              className="aspect-[16/10] w-full max-w-xl -rotate-2"
+            />
+          </div>
+
+          <div className="flex flex-col gap-4">
+            <p className="rounded-3xl bg-white p-8 text-2xl leading-snug font-medium tracking-tight text-pretty sm:text-3xl">
+              You work directly with the people designing and building your
+              site.{" "}
+              <span className="text-ink/45">
+                No account managers, no handoffs, and a fixed price agreed
+                before we start.
+              </span>
+            </p>
+            <dl className="grid flex-1 gap-4 sm:grid-cols-2">
+              {[
+                ["3", "languages: Albanian, English and German", "bg-white"],
+                [
+                  "1",
+                  "team from first sketch to launch day",
+                  "bg-ink text-white",
+                ],
+                [
+                  "24h",
+                  "to reply to every message, on working days",
+                  "bg-ink text-white",
+                ],
+                [
+                  "90+",
+                  "Google PageSpeed score we aim for on every site",
+                  "bg-white",
+                ],
+              ].map(([n, label, tone]) => (
+                <div
+                  key={label}
+                  className={cn(
+                    "flex min-h-44 flex-col justify-between gap-6 rounded-3xl p-7",
+                    tone,
+                  )}
+                >
+                  <dt className="sr-only">{label}</dt>
+                  <dd className="text-6xl font-semibold tracking-[-0.05em]">
+                    {n}
+                  </dd>
+                  <dd className="max-w-[16rem] text-sm opacity-60">{label}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+
+// Example projects: replace with real client work.
+const projects = [
+  {
+    client: "Arbëria Estates",
+    industry: "Real estate",
+    country: "Kosovo",
+    title: "A property site with search, map and viewing requests.",
+    theme: {
+      bg: "#f4efe6",
+      ink: "#23312a",
+      accent: "#b8873b",
+      panel: "#9fb3a3",
+    },
+  },
+  {
+    client: "Lëkura",
+    industry: "Fashion",
+    country: "Albania",
+    title: "An online store for a handmade leather goods brand.",
+    theme: {
+      bg: "#fbf1ec",
+      ink: "#3a1f1a",
+      accent: "#e0603c",
+      panel: "#efc2b0",
+    },
+  },
+  {
+    client: "Klinika Dent",
+    industry: "Healthcare",
+    country: "Kosovo",
+    title: "A clinic website with online appointment booking.",
+    theme: {
+      bg: "#eef6f9",
+      ink: "#123241",
+      accent: "#1d9bb8",
+      panel: "#a9d3df",
+    },
+  },
+  {
+    client: "Alpen Bau",
+    industry: "Construction",
+    country: "Switzerland",
+    title: "A bilingual company site that brings in project enquiries.",
+    theme: {
+      bg: "#1b1d22",
+      ink: "#f0f0f0",
+      accent: "#f2b705",
+      panel: "#3b3f48",
+    },
+  },
+];
+
+function Work() {
+  return (
+    <section id="work" className="pb-24 sm:pb-32">
+      <div
+        className={cn(
+          container,
+          "flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between",
+        )}
+      >
+        <div>
+          <SectionLabel>Selected work</SectionLabel>
+          <h2 className="mt-6 max-w-3xl text-h2 font-semibold text-balance">
+            Recent websites, built to bring in customers.
+          </h2>
+        </div>
+        <PillButton href="#contact" className="self-start lg:self-auto">
+          Start a project
+        </PillButton>
+      </div>
+
+      <ul
+        className={cn(
+          container,
+          "mt-16 flex snap-x snap-mandatory scroll-px-4 [scrollbar-width:thin] gap-4 overflow-x-auto pb-4 sm:scroll-px-6 lg:scroll-px-8",
+        )}
+      >
+        {projects.map((p) => (
+          <li
+            key={p.client}
+            className="flex w-[85vw] max-w-[26rem] shrink-0 snap-start flex-col justify-between gap-8 rounded-3xl bg-lime p-6"
+          >
+            <dl className="grid grid-cols-3 gap-3 text-sm">
+              {[
+                ["Client", p.client],
+                ["Industry", p.industry],
+                ["Country", p.country],
+              ].map(([k, v]) => (
+                <div key={k}>
+                  <dt className="font-semibold">({k})</dt>
+                  <dd className="mt-1 text-ink/60">{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <BrowserMock
+              title={p.client}
+              theme={p.theme}
+              className="aspect-[16/11]"
+            />
+            <h3 className="text-2xl leading-tight font-semibold tracking-tight text-balance">
+              {p.title}
+            </h3>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+
+const steps = [
+  {
+    title: "Plan",
+    weeks: "Week 1",
+    text: "We learn about your business, customers and goals, then agree on the pages, features, timeline and a fixed price.",
+  },
+  {
+    title: "Design",
+    weeks: "Weeks 2 to 3",
+    text: "You see every page designed with real content and give feedback until it's right. Nothing is built before you approve it.",
+  },
+  {
+    title: "Build & launch",
+    weeks: "Weeks 4 to 6",
+    text: "We build, test on phones and browsers, connect your domain and go live. Then we stay on to keep it fast, safe and up to date.",
+  },
+];
+
+function Process() {
+  return (
+    <section id="process" className="scroll-mt-24 pb-24 sm:pb-32">
+      <div className={container}>
+        <SectionLabel>Our process</SectionLabel>
+        <h2 className="mt-6 max-w-3xl text-h2 font-semibold text-balance">
+          From first call to launch in about six weeks.
+        </h2>
+
+        <ol className="mt-16 grid gap-4 md:grid-cols-3">
+          {steps.map((s, i) => (
+            <li
+              key={s.title}
+              className="flex min-h-80 flex-col justify-between gap-10 rounded-3xl border border-line bg-white p-7"
             >
-              Learning
-            </a>{" "}
-            center.
+              <div className="flex items-center justify-between text-sm font-semibold">
+                <span>(Step {String(i + 1).padStart(2, "0")})</span>
+                <span className="rounded-full bg-mist px-3 py-1.5 text-ink/60">
+                  {s.weeks}
+                </span>
+              </div>
+              <div>
+                <h3 className="text-3xl font-semibold tracking-[-0.04em]">
+                  {s.title}
+                </h3>
+                <p className="mt-3 text-ink/60">{s.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+
+function FaqSection() {
+  return (
+    <section id="faq" className="bg-ink py-24 text-white sm:py-32">
+      <div className={cn(container, "grid gap-12 lg:grid-cols-[1fr_1.6fr]")}>
+        <div>
+          <SectionLabel>FAQ</SectionLabel>
+          <h2 className="mt-6 text-h2 font-semibold text-balance">
+            Questions we hear before every project.
+          </h2>
+        </div>
+        <Faq />
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+
+function Contact() {
+  return (
+    <section id="contact" className="scroll-mt-24 py-24 sm:py-36">
+      <div className={cn(container, "flex flex-col items-center text-center")}>
+        <SectionLabel>Get in touch</SectionLabel>
+        <h2 className="mt-6 max-w-5xl text-hero font-semibold text-balance">
+          Tell us about your business.
+        </h2>
+        <p className="mt-8 max-w-xl text-lg text-ink/60">
+          Send a few lines about what you do and what you need. We reply within
+          one working day with questions, ideas and a rough price.
+        </p>
+        <div className="mt-10 flex flex-wrap justify-center gap-3">
+          <PillButton href={`mailto:${EMAIL}`}>Email the studio</PillButton>
+          <PillButton href={WHATSAPP} variant="dark">
+            Message on WhatsApp
+          </PillButton>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="bg-ink text-white">
+      <div
+        className={cn(
+          container,
+          "grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]",
+        )}
+      >
+        <div className="flex flex-col gap-4">
+          <Logo />
+          <p className="max-w-xs text-white/55">
+            Websites designed and built in Prishtina for businesses in Kosovo
+            and beyond.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+        {[
+          {
+            heading: "Pages",
+            links: [
+              ["Services", "#services"],
+              ["Work", "#work"],
+              ["Process", "#process"],
+              ["FAQ", "#faq"],
+            ],
+          },
+          {
+            heading: "Social",
+            links: [
+              ["Instagram", INSTAGRAM],
+              ["LinkedIn", "https://www.linkedin.com/"],
+              ["Behance", "https://www.behance.net/"],
+            ],
+          },
+          {
+            heading: "Contact",
+            links: [
+              [EMAIL, `mailto:${EMAIL}`],
+              ["WhatsApp", WHATSAPP],
+              ["Prishtina, Kosovo", null],
+            ],
+          },
+        ].map((col) => (
+          <div key={col.heading}>
+            <p className="text-sm font-semibold text-white/45">
+              ({col.heading})
+            </p>
+            <ul className="mt-4 flex flex-col gap-2.5">
+              {col.links.map(([label, href]) => (
+                <li key={label}>
+                  {href ? (
+                    <a
+                      href={href}
+                      className="transition-colors hover:text-lime"
+                    >
+                      {label}
+                    </a>
+                  ) : (
+                    <span className="text-white/70">{label}</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div
+        className={cn(
+          container,
+          "flex flex-wrap items-center justify-between gap-4 border-t border-white/10 py-6 text-sm text-white/45",
+        )}
+      >
+        <p>© 2026 RD Studio. All rights reserved.</p>
+        <a href="#top" className="transition-colors hover:text-lime">
+          Back to top
+        </a>
+      </div>
+    </footer>
   );
 }
