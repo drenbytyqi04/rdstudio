@@ -10,6 +10,7 @@ import {
   UtensilsCrossed,
 } from "lucide-react";
 import { BrowserMock } from "@/components/browser-mock";
+import { SiteShot } from "@/components/site-shot";
 import { Faq } from "@/components/faq";
 import { Logo } from "@/components/logo";
 import { PillButton } from "@/components/pill-button";
@@ -126,15 +127,11 @@ function Hero() {
                 View all
               </span>
             </span>
-            <BrowserMock
-              title="Arbëria Estates"
-              theme={{
-                bg: "#f4efe6",
-                ink: "#23312a",
-                accent: "#b8873b",
-                panel: "#9fb3a3",
-              }}
+            <SiteShot
+              src="/work/bv-sallaj.jpg"
+              alt="Homepage of the BV-Sallaj flooring and interiors website"
               className="aspect-[16/8] transition-transform duration-500 group-hover:scale-[1.015]"
+              sizes="(min-width: 1024px) 40vw, 90vw"
             />
           </a>
         </div>
@@ -201,49 +198,29 @@ const services = [
     title: "Web design",
     text: "Clear structure, sharp copy and a look that fits your brand. You see every page designed before a line of code is written.",
     tags: ["UX & structure", "UI design", "Copywriting", "Prototypes"],
-    theme: {
-      bg: "#ffffff",
-      ink: "#1e1e1e",
-      accent: "#85ee00",
-      panel: "#dfe6e1",
-    },
-    mockTitle: "Studio Nord",
+    shot: "/work/luan-bajraktari-art.jpg",
+    shotAlt: "Portfolio website for artist Luan Bajraktari",
   },
   {
     title: "Development",
     text: "Fast, secure websites built to load in a blink on any phone, with an editor so your team can update content without us.",
     tags: ["Next.js", "Webflow", "CMS setup", "Integrations"],
-    theme: {
-      bg: "#10141f",
-      ink: "#e9ecf5",
-      accent: "#6d8cff",
-      panel: "#2a3352",
-    },
-    mockTitle: "Kodra Tech",
+    shot: "/work/deutsch-kurs.jpg",
+    shotAlt: "Sign-in screen of the Deutsch Kurs test platform",
   },
   {
     title: "Online stores",
     text: "Product pages that sell, simple checkout, and local payment and delivery options set up for customers in Kosovo and the region.",
     tags: ["E-commerce", "Payments", "Inventory", "Delivery"],
-    theme: {
-      bg: "#fbf1ec",
-      ink: "#3a1f1a",
-      accent: "#e0603c",
-      panel: "#efc2b0",
-    },
-    mockTitle: "Lëkura",
+    shot: "/work/dardi-boutique.jpg",
+    shotAlt: "Homepage of the Dardi Boutique website",
   },
   {
     title: "SEO & care",
     text: "We keep your site online, updated and found on Google, and send a short monthly report on visitors and enquiries.",
     tags: ["Hosting", "SEO", "Analytics", "Monthly updates"],
-    theme: {
-      bg: "#eef6f9",
-      ink: "#123241",
-      accent: "#1d9bb8",
-      panel: "#a9d3df",
-    },
-    mockTitle: "Klinika Dent",
+    shot: "/work/bv-sallaj.jpg",
+    shotAlt: "Homepage of the BV-Sallaj website",
   },
 ];
 
@@ -296,9 +273,9 @@ function Services() {
                   </ul>
                 </div>
                 <div className="grid place-items-center rounded-2xl bg-[radial-gradient(circle_at_30%_20%,#2f3b2a,#1b1f1a)] p-6 sm:p-10">
-                  <BrowserMock
-                    title={s.mockTitle}
-                    theme={s.theme}
+                  <SiteShot
+                    src={s.shot}
+                    alt={s.shotAlt}
                     className="aspect-[16/10] w-full max-w-lg"
                   />
                 </div>
@@ -340,7 +317,7 @@ function WhyUs() {
         <div className="mt-16 grid gap-4 lg:grid-cols-2">
           <div className="relative grid min-h-96 place-items-center overflow-hidden rounded-3xl bg-lime p-8 sm:p-12">
             <BrowserMock
-              title="Rugova Coffee"
+              title="RD Studio"
               theme={{
                 bg: "#1e1e1e",
                 ink: "#f3f8f4",
@@ -403,55 +380,41 @@ function WhyUs() {
 
 /* ------------------------------------------------------------------ */
 
-// Example projects: replace with real client work.
 const projects = [
   {
-    client: "Arbëria Estates",
-    industry: "Real estate",
-    country: "Kosovo",
-    title: "A property site with search, map and viewing requests.",
-    theme: {
-      bg: "#f4efe6",
-      ink: "#23312a",
-      accent: "#b8873b",
-      panel: "#9fb3a3",
-    },
-  },
-  {
-    client: "Lëkura",
+    client: "Dardi Boutique",
     industry: "Fashion",
-    country: "Albania",
-    title: "An online store for a handmade leather goods brand.",
-    theme: {
-      bg: "#fbf1ec",
-      ink: "#3a1f1a",
-      accent: "#e0603c",
-      panel: "#efc2b0",
-    },
-  },
-  {
-    client: "Klinika Dent",
-    industry: "Healthcare",
     country: "Kosovo",
-    title: "A clinic website with online appointment booking.",
-    theme: {
-      bg: "#eef6f9",
-      ink: "#123241",
-      accent: "#1d9bb8",
-      panel: "#a9d3df",
-    },
+    title:
+      "A boutique website for new collections, a gallery and the shop's story.",
+    url: "dardi-boutique.netlify.app",
+    shot: "/work/dardi-boutique.jpg",
   },
   {
-    client: "Alpen Bau",
-    industry: "Construction",
-    country: "Switzerland",
-    title: "A bilingual company site that brings in project enquiries.",
-    theme: {
-      bg: "#1b1d22",
-      ink: "#f0f0f0",
-      accent: "#f2b705",
-      panel: "#3b3f48",
-    },
+    client: "BV-Sallaj",
+    industry: "Flooring & interiors",
+    country: "Germany",
+    title: "A German company site that turns visitors into quote requests.",
+    url: "bvsallaj-boden-innenausbau.netlify.app",
+    shot: "/work/bv-sallaj.jpg",
+  },
+  {
+    client: "Luan Bajraktari",
+    industry: "Contemporary art",
+    country: "Kosovo",
+    title:
+      "A quiet portfolio for an artist's paintings, sculpture and installations.",
+    url: "luans-artspace.netlify.app",
+    shot: "/work/luan-bajraktari-art.jpg",
+  },
+  {
+    client: "Deutsch Kurs",
+    industry: "Education",
+    country: "Online",
+    title:
+      "A members-only platform where registered students take German tests.",
+    url: "german-course-dren.netlify.app",
+    shot: "/work/deutsch-kurs.jpg",
   },
 ];
 
@@ -498,14 +461,30 @@ function Work() {
                 </div>
               ))}
             </dl>
-            <BrowserMock
-              title={p.client}
-              theme={p.theme}
+            <SiteShot
+              src={p.shot}
+              alt={`Homepage of the ${p.client} website`}
+              url={p.url}
               className="aspect-[16/11]"
+              sizes="(min-width: 640px) 26rem, 85vw"
             />
-            <h3 className="text-2xl leading-tight font-semibold tracking-tight text-balance">
-              {p.title}
-            </h3>
+            <div className="flex items-end justify-between gap-4">
+              <h3 className="text-2xl leading-tight font-semibold tracking-tight text-balance">
+                {p.title}
+              </h3>
+              <a
+                href={`https://${p.url}`}
+                target="_blank"
+                rel="noreferrer"
+                className="shrink-0 rounded-full bg-ink px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-ink"
+              >
+                Visit site
+                <span className="sr-only">
+                  {" "}
+                  for {p.client} (opens in a new tab)
+                </span>
+              </a>
+            </div>
           </li>
         ))}
       </ul>
