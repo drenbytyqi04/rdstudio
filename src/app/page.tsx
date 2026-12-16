@@ -24,10 +24,13 @@ import { SectionLabel } from "@/components/section-label";
 import { SiteHeader } from "@/components/site-header";
 import { cn } from "@/lib/utils";
 
-// Placeholder contact details: replace with the studio's real ones.
-const EMAIL = "hello@rdstudio.com";
-const WHATSAPP = "https://wa.me/38344000000";
-const INSTAGRAM = "https://www.instagram.com/";
+const EMAIL = "rdstudio.ks@gmail.com";
+// Fill these in to show them on the page; links left empty stay hidden.
+const WHATSAPP = "https://wa.me/38349603270";
+const PHONE = "+383 49 603 270";
+const INSTAGRAM = "";
+const LINKEDIN = "";
+const BEHANCE = "";
 
 const container = "mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8";
 
@@ -93,15 +96,17 @@ function Hero() {
                 ["Email", `mailto:${EMAIL}`],
                 ["WhatsApp", WHATSAPP],
                 ["Instagram", INSTAGRAM],
-              ].map(([label, href]) => (
-                <a
-                  key={label}
-                  href={href}
-                  className="rounded-full border border-white/15 bg-white/8 px-5 py-2.5 text-sm font-semibold backdrop-blur transition-colors hover:border-lime hover:bg-lime hover:text-ink"
-                >
-                  {label}
-                </a>
-              ))}
+              ]
+                .filter(([, href]) => href)
+                .map(([label, href]) => (
+                  <a
+                    key={label}
+                    href={href}
+                    className="rounded-full border border-white/15 bg-white/8 px-5 py-2.5 text-sm font-semibold backdrop-blur transition-colors hover:border-lime hover:bg-lime hover:text-ink"
+                  >
+                    {label}
+                  </a>
+                ))}
             </div>
           </div>
         </div>
@@ -651,9 +656,11 @@ function Contact() {
           className="mt-10 flex flex-wrap justify-center gap-3"
         >
           <PillButton href={`mailto:${EMAIL}`}>Email the studio</PillButton>
-          <PillButton href={WHATSAPP} variant="dark">
-            Message on WhatsApp
-          </PillButton>
+          {WHATSAPP && (
+            <PillButton href={WHATSAPP} variant="dark">
+              Message on WhatsApp
+            </PillButton>
+          )}
         </div>
       </div>
     </section>
@@ -690,41 +697,47 @@ function Footer() {
             heading: "Social",
             links: [
               ["Instagram", INSTAGRAM],
-              ["LinkedIn", "https://www.linkedin.com/"],
-              ["Behance", "https://www.behance.net/"],
+              ["LinkedIn", LINKEDIN],
+              ["Behance", BEHANCE],
             ],
           },
           {
             heading: "Contact",
             links: [
               [EMAIL, `mailto:${EMAIL}`],
-              ["WhatsApp", WHATSAPP],
+              [`WhatsApp ${PHONE}`, WHATSAPP],
               ["Prishtina, Kosovo", null],
             ],
           },
-        ].map((col) => (
-          <div key={col.heading}>
-            <p className="text-sm font-semibold text-white/45">
-              ({col.heading})
-            </p>
-            <ul className="mt-4 flex flex-col gap-2.5">
-              {col.links.map(([label, href]) => (
-                <li key={label}>
-                  {href ? (
-                    <a
-                      href={href}
-                      className="transition-colors hover:text-lime"
-                    >
-                      {label}
-                    </a>
-                  ) : (
-                    <span className="text-white/70">{label}</span>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
+        ]
+          .map((col) => ({
+            ...col,
+            links: col.links.filter(([, href]) => href !== ""),
+          }))
+          .filter((col) => col.links.length > 0)
+          .map((col) => (
+            <div key={col.heading}>
+              <p className="text-sm font-semibold text-white/45">
+                ({col.heading})
+              </p>
+              <ul className="mt-4 flex flex-col gap-2.5">
+                {col.links.map(([label, href]) => (
+                  <li key={label}>
+                    {href ? (
+                      <a
+                        href={href}
+                        className="transition-colors hover:text-lime"
+                      >
+                        {label}
+                      </a>
+                    ) : (
+                      <span className="text-white/70">{label}</span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
       </div>
       <div
         className={cn(
