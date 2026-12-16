@@ -9,6 +9,11 @@ import {
   Stethoscope,
   UtensilsCrossed,
 } from "lucide-react";
+import luanShot from "@/assets/work/luan-bajraktari-art.jpg";
+import deutschShot from "@/assets/work/deutsch-kurs.jpg";
+import dardiShot from "@/assets/work/dardi-boutique.jpg";
+import bvSallajShot from "@/assets/work/bv-sallaj.jpg";
+import ameliShot from "@/assets/work/amelim-klein.jpg";
 import { BrowserMock } from "@/components/browser-mock";
 import { SiteShot } from "@/components/site-shot";
 import { Faq } from "@/components/faq";
@@ -128,7 +133,7 @@ function Hero() {
               </span>
             </span>
             <SiteShot
-              src="/work/bv-sallaj.jpg"
+              src={bvSallajShot}
               alt="Homepage of the BV-Sallaj flooring and interiors website"
               className="aspect-[16/8] transition-transform duration-500 group-hover:scale-[1.015]"
               sizes="(min-width: 1024px) 40vw, 90vw"
@@ -198,28 +203,28 @@ const services = [
     title: "Web design",
     text: "Clear structure, sharp copy and a look that fits your brand. You see every page designed before a line of code is written.",
     tags: ["UX & structure", "UI design", "Copywriting", "Prototypes"],
-    shot: "/work/luan-bajraktari-art.jpg",
+    shot: luanShot,
     shotAlt: "Portfolio website for artist Luan Bajraktari",
   },
   {
     title: "Development",
     text: "Fast, secure websites built to load in a blink on any phone, with an editor so your team can update content without us.",
     tags: ["Next.js", "Webflow", "CMS setup", "Integrations"],
-    shot: "/work/deutsch-kurs.jpg",
+    shot: deutschShot,
     shotAlt: "Sign-in screen of the Deutsch Kurs test platform",
   },
   {
     title: "Online stores",
     text: "Product pages that sell, simple checkout, and local payment and delivery options set up for customers in Kosovo and the region.",
     tags: ["E-commerce", "Payments", "Inventory", "Delivery"],
-    shot: "/work/dardi-boutique.jpg",
+    shot: dardiShot,
     shotAlt: "Homepage of the Dardi Boutique website",
   },
   {
     title: "SEO & care",
     text: "We keep your site online, updated and found on Google, and send a short monthly report on visitors and enquiries.",
     tags: ["Hosting", "SEO", "Analytics", "Monthly updates"],
-    shot: "/work/bv-sallaj.jpg",
+    shot: bvSallajShot,
     shotAlt: "Homepage of the BV-Sallaj website",
   },
 ];
@@ -388,7 +393,7 @@ const projects = [
     title:
       "A boutique website for new collections, a gallery and the shop's story.",
     url: "dardi-boutique.netlify.app",
-    shot: "/work/dardi-boutique.jpg",
+    shot: dardiShot,
   },
   {
     client: "BV-Sallaj",
@@ -396,7 +401,7 @@ const projects = [
     country: "Germany",
     title: "A German company site that turns visitors into quote requests.",
     url: "bvsallaj-boden-innenausbau.netlify.app",
-    shot: "/work/bv-sallaj.jpg",
+    shot: bvSallajShot,
   },
   {
     client: "Luan Bajraktari",
@@ -405,7 +410,7 @@ const projects = [
     title:
       "A quiet portfolio for an artist's paintings, sculpture and installations.",
     url: "luans-artspace.netlify.app",
-    shot: "/work/luan-bajraktari-art.jpg",
+    shot: luanShot,
   },
   {
     client: "Ameli M. Klein",
@@ -413,7 +418,7 @@ const projects = [
     country: "Germany",
     title: "A calm, text-led website for a curator, writer and researcher.",
     url: "amelimklein.net",
-    shot: "/work/amelim-klein.jpg",
+    shot: ameliShot,
   },
   {
     client: "Deutsch Kurs",
@@ -422,7 +427,7 @@ const projects = [
     title:
       "A members-only platform where registered students take German tests.",
     url: "german-course-dren.netlify.app",
-    shot: "/work/deutsch-kurs.jpg",
+    shot: deutschShot,
   },
 ];
 

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import { cn } from "@/lib/utils";
 
 /** A real screenshot of a project, framed in a simple browser window. */
@@ -9,7 +9,7 @@ export function SiteShot({
   className,
   sizes = "(min-width: 1024px) 40vw, 90vw",
 }: {
-  src: string;
+  src: StaticImageData;
   alt: string;
   url?: string;
   className?: string;
@@ -42,6 +42,7 @@ export function SiteShot({
           alt={alt}
           fill
           sizes={sizes}
+          placeholder="blur"
           className="object-cover object-top"
         />
       </div>
