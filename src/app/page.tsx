@@ -408,6 +408,14 @@ const projects = [
     shot: "/work/luan-bajraktari-art.jpg",
   },
   {
+    client: "Ameli M. Klein",
+    industry: "Curator & writer",
+    country: "Germany",
+    title: "A calm, text-led website for a curator, writer and researcher.",
+    url: "amelimklein.net",
+    shot: "/work/amelim-klein.jpg",
+  },
+  {
     client: "Deutsch Kurs",
     industry: "Education",
     country: "Online",
